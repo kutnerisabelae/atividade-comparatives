@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Comparatives &amp; Superlatives</title>
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Fonte Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            accent: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              200: '#c7d2fe',
+              600: '#3b5bdb',
+              700: '#2f49b5',
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+
+    @media print {
+      body {
+        background: #ffffff !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .sheet-card {
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+      }
+      input[type="text"] {
+        border: none !important;
+        border-bottom: 1px solid #64748b !important;
+        border-radius: 0 !important;
+        background: transparent !important;
+      }
+    }
+  </style>
+</head>
+<body class="font-sans antialiased min-h-screen py-8 sm:py-12 px-4">
+  <main class="max-w-3xl mx-auto space-y-6">
+    <!-- Folha principal contínua -->
+    <article class="sheet-card bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-10 space-y-10">
+      <!-- Título -->
+      <header class="border-b border-slate-200 pb-6">
+        <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
+          Comparatives &amp; Superlatives
+        </h1>
+      </header>
+
+      <!-- Bloco de Resumo rápido -->
+      <section class="bg-slate-50 rounded-2xl border border-slate-200/80 p-5 sm:p-6">
+        <h2 class="text-sm font-semibold uppercase tracking-wider text-accent-600 mb-4">
+          Resumo rápido
+        </h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm text-slate-700 leading-relaxed">
+          <div>
+            <h3 class="font-semibold text-slate-900 mb-2">
+              Comparatives (comparar 2 coisas/pessoas)
+            </h3>
+            <ul class="space-y-1.5 list-disc pl-5">
+              <li>
+                <span class="font-medium text-slate-900">Adjetivos curtos</span> (1 sílaba ou terminados em -y): adj + -er + than (taller than, happier than).
+              </li>
+              <li>
+                <span class="font-medium text-slate-900">Adjetivos longos</span> (2+ sílabas): more/less + adj + than (more expensive than).
+              </li>
+              <li>
+                <span class="font-medium text-slate-900">Irregulares:</span> good → better, bad → worse, far → farther/further.
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 class="font-semibold text-slate-900 mb-2">
+              Superlatives (destacar 1 entre 3 ou mais)
+            </h3>
+            <ul class="space-y-1.5 list-disc pl-5">
+              <li>
+                <span class="font-medium text-slate-900">Adjetivos curtos:</span> the + adj + -est (the tallest, the happiest).
+              </li>
+              <li>
+                <span class="font-medium text-slate-900">Adjetivos longos:</span> the most/least + adj (the most expensive).
+              </li>
+              <li>
+                <span class="font-medium text-slate-900">Irregulares:</span> good → the best, bad → the worst, far → the farthest/further.
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Complete com a forma correta -->
+      <section class="space-y-5">
+        <h2 class="text-lg sm:text-xl font-semibold text-slate-900">
+          Complete com a forma correta
+        </h2>
+        <div id="list-complete" class="space-y-4"></div>
+      </section>
+
+      <hr class="border-slate-200" />
+
+      <!-- Reescreva a frase certa -->
+      <section class="space-y-5">
+        <h2 class="text-lg sm:text-xl font-semibold text-slate-900">
+          Cada frase abaixo tem 1 erro relacionado a comparatives ou superlatives. Reescreva a frase certa.
+        </h2>
+        <div id="list-errors" class="space-y-5"></div>
+      </section>
+
+      <hr class="border-slate-200" />
+
+      <!-- Traduza para o inglês (Comparar duas coisas) -->
+      <section class="space-y-5">
+        <div>
+          <h2 class="text-lg sm:text-xl font-semibold text-slate-900">
+            Traduza para o inglês.
+          </h2>
+          <p class="text-sm text-slate-500 mt-1">Comparar duas coisas</p>
+        </div>
+        <div id="list-translations" class="space-y-4"></div>
+      </section>
+
+      <hr class="border-slate-200" />
+
+      <!-- Traduza para o inglês (Perguntas) -->
+      <section class="space-y-5">
+        <h2 class="text-lg sm:text-xl font-semibold text-slate-900">
+          Traduza para o inglês. Atenção à ordem das palavras na pergunta.
+        </h2>
+
+        <div class="rounded-2xl bg-accent-50/70 border border-accent-100 p-4 sm:p-5 text-sm text-slate-700 leading-relaxed">
+          <p class="font-medium text-slate-900 mb-2">
+            A regra é simples: o verbo vai para o começo da frase e o resto continua igual.
+          </p>
+          <ul class="space-y-1 list-disc pl-5">
+            <li>The subway is cheaper than the bus.</li>
+            <li>Is the subway cheaper than the bus?</li>
+            <li>Is the Arch taller than the Statue of Liberty?</li>
+            <li>What is the most beautiful place you have ever visited?</li>
+          </ul>
+        </div>
+
+        <div id="list-questions" class="space-y-4"></div>
+      </section>
+
+      <hr class="border-slate-200" />
+
+      <!-- 5 frases livres -->
+      <section class="space-y-5">
+        <h2 class="text-lg sm:text-xl font-semibold text-slate-900">
+          Por último, monte 5 frases sozinho sobre o seu trabalho, sua família, St. Louis ou algum filme...
+        </h2>
+        <div id="list-free" class="space-y-3.5"></div>
+      </section>
+
+      <!-- Único botão no final -->
+      <div class="no-print pt-6 border-t border-slate-200 flex flex-col items-center gap-3">
+        <button
+          type="button"
+          id="copy-btn"
+          class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-accent-600 hover:bg-accent-700 active:scale-[0.99] text-white text-sm sm:text-base font-semibold shadow-sm transition cursor-pointer"
+        >
+          Copiar respostas
+        </button>
+
+        <p
+          id="copy-feedback"
+          role="status"
+          aria-live="polite"
+          class="hidden text-sm font-medium text-accent-700 bg-accent-50 border border-accent-200 px-4 py-2 rounded-lg"
+        >
+          Respostas copiadas!
+        </p>
+      </div>
+    </article>
+  </main>
+
+  <script>
+    const COMPLETE_ITEMS = [
+      { id: 'c1', before: 'My brother is', hint: 'tall', after: 'than me.' },
+      { id: 'c2', before: 'This is', hint: 'interesting', after: 'book I have ever read.' },
+      { id: 'c3', before: 'A cheetah is', hint: 'fast', after: 'than a lion.' },
+      { id: 'c4', before: 'Yesterday was', hint: 'hot', after: 'day of the year.' },
+      { id: 'c5', before: 'English is', hint: 'easy', after: 'to learn than Japanese for some people.' },
+      { id: 'c6', before: 'That restaurant is', hint: 'bad', after: 'in the whole city.' },
+    ];
+
+    const ERROR_ITEMS = [
+      { id: 'e1', text: 'She is more smarter than her sister.' },
+      { id: 'e2', text: 'This is the most best coffee I have ever tasted.' },
+      { id: 'e3', text: 'The weather today is more bad than yesterday.' },
+      { id: 'e4', text: 'My house is more big than yours.' },
+      { id: 'e5', text: 'Out of all the players, João is the better one.' },
+    ];
+
+    const TRANSLATION_ITEMS = [
+      { id: 't1', pt: 'Meu carro é mais velho do que o seu.' },
+      { id: 't2', pt: 'Este hotel é mais barato do que aquele.' },
+      { id: 't3', pt: 'A minha filha é mais alta do que eu.' },
+      { id: 't4', pt: 'O inglês é mais fácil do que eu pensava.' },
+      { id: 't5', pt: 'O inglês é mais difícil do que eu pensava.' },
+      { id: 't6', pt: 'Esta mala é mais pesada do que a minha.' },
+      { id: 't7', pt: 'O metrô é mais conveniente do que o ônibus.' },
+      { id: 't8', pt: 'Hoje o trânsito está pior do que ontem.' },
+      { id: 't9', pt: 'A minha casa é menor, mas é mais confortável.' },
+      { id: 't10', pt: 'Esse filme é mais interessante do que o livro.' },
+      { id: 't11', pt: 'Meu neto é mais engraçado do que meu sobrinho.' },
+      { id: 't12', pt: 'Este restaurante é menos caro do que aquele.' },
+    ];
+
+    const QUESTION_ITEMS = [
+      { id: 'q1', pt: 'O metrô é mais barato do que o táxi?' },
+      { id: 'q2', pt: 'Qual é o melhor restaurante do bairro?' },
+      { id: 'q3', pt: 'Qual é o lugar mais bonito que você já visitou?' },
+      { id: 'q4', pt: 'O inglês é mais difícil do que o espanhol?' },
+      { id: 'q5', pt: 'Quem é a pessoa mais engraçada da sua família?' },
+    ];
+
+    const FREE_ITEMS = [
+      { id: 'f1' },
+      { id: 'f2' },
+      { id: 'f3' },
+      { id: 'f4' },
+      { id: 'f5' },
+    ];
+
+    function renderActivity() {
+      // Complete com a forma correta
+      document.getElementById('list-complete').innerHTML = COMPLETE_ITEMS.map(
+        (item, index) => `
+          <div class="flex flex-wrap items-center gap-x-2 gap-y-2 text-sm sm:text-base text-slate-800 leading-relaxed py-1">
+            <span class="font-semibold text-slate-500 w-5 shrink-0">${index + 1}.</span>
+            <span>${item.before}</span>
+            <input
+              type="text"
+              id="${item.id}"
+              autocomplete="off"
+              aria-label="Item ${index + 1}"
+              class="w-36 sm:w-44 rounded-lg border border-slate-300 bg-slate-50/50 px-3 py-1.5 text-sm sm:text-base text-slate-900 focus:bg-white focus:border-accent-600 focus:ring-2 focus:ring-accent-100 outline-none transition"
+            />
+            <span class="text-slate-500">(${item.hint})</span>
+            <span>${item.after}</span>
+          </div>
+        `
+      ).join('');
+
+      // Frases com erro (sem risco/tachado)
+      document.getElementById('list-errors').innerHTML = ERROR_ITEMS.map(
+        (item, index) => `
+          <div class="space-y-2">
+            <label for="${item.id}" class="flex items-start gap-2 text-sm sm:text-base text-slate-800 cursor-pointer">
+              <span class="font-semibold text-slate-500 w-5 shrink-0">${index + 1}.</span>
+              <span>${item.text}</span>
+            </label>
+            <div class="pl-0 sm:pl-7">
+              <input
+                type="text"
+                id="${item.id}"
+                placeholder="Reescreva a frase certa..."
+                class="w-full rounded-xl border border-slate-300 bg-slate-50/50 px-4 py-2.5 text-sm sm:text-base text-slate-900 placeholder-slate-400 focus:bg-white focus:border-accent-600 focus:ring-2 focus:ring-accent-100 outline-none transition"
+              />
+            </div>
+          </div>
+        `
+      ).join('');
+
+      // Traduções
+      document.getElementById('list-translations').innerHTML = TRANSLATION_ITEMS.map(
+        (item, index) => `
+          <div class="space-y-2">
+            <label for="${item.id}" class="flex items-start gap-2 text-sm sm:text-base text-slate-800 cursor-pointer">
+              <span class="font-semibold text-slate-500 w-6 shrink-0">${index + 1}.</span>
+              <span>${item.pt}</span>
+            </label>
+            <div class="pl-0 sm:pl-8">
+              <input
+                type="text"
+                id="${item.id}"
+                placeholder="Escreva a tradução em inglês..."
+                class="w-full rounded-xl border border-slate-300 bg-slate-50/50 px-4 py-2.5 text-sm sm:text-base text-slate-900 placeholder-slate-400 focus:bg-white focus:border-accent-600 focus:ring-2 focus:ring-accent-100 outline-none transition"
+              />
+            </div>
+          </div>
+        `
+      ).join('');
+
+      // Perguntas
+      document.getElementById('list-questions').innerHTML = QUESTION_ITEMS.map(
+        (item, index) => `
+          <div class="space-y-2">
+            <label for="${item.id}" class="flex items-start gap-2 text-sm sm:text-base text-slate-800 cursor-pointer">
+              <span class="font-semibold text-slate-500 w-5 shrink-0">${index + 1}.</span>
+              <span>${item.pt}</span>
+            </label>
+            <div class="pl-0 sm:pl-7">
+              <input
+                type="text"
+                id="${item.id}"
+                placeholder="Escreva a pergunta em inglês..."
+                class="w-full rounded-xl border border-slate-300 bg-slate-50/50 px-4 py-2.5 text-sm sm:text-base text-slate-900 placeholder-slate-400 focus:bg-white focus:border-accent-600 focus:ring-2 focus:ring-accent-100 outline-none transition"
+              />
+            </div>
+          </div>
+        `
+      ).join('');
+
+      // 5 frases livres
+      document.getElementById('list-free').innerHTML = FREE_ITEMS.map(
+        (item, index) => `
+          <div class="flex items-center gap-2">
+            <span class="font-semibold text-slate-500 w-5 shrink-0">${index + 1}.</span>
+            <input
+              type="text"
+              id="${item.id}"
+              placeholder="Escreva sua frase em inglês..."
+              class="w-full rounded-xl border border-slate-300 bg-slate-50/50 px-4 py-2.5 text-sm sm:text-base text-slate-900 placeholder-slate-400 focus:bg-white focus:border-accent-600 focus:ring-2 focus:ring-accent-100 outline-none transition"
+            />
+          </div>
+        `
+      ).join('');
+    }
+
+    function getVal(id) {
+      const el = document.getElementById(id);
+      const val = el ? el.value.trim() : '';
+      return val || '-';
+    }
+
+    function buildAnswersText() {
+      const lines = [
+        'Comparatives & Superlatives',
+        '',
+        'Complete com a forma correta:',
+        ...COMPLETE_ITEMS.map(
+          (item, i) => `${i + 1}. ${item.before} ${getVal(item.id)} ${item.after}`
+        ),
+        '',
+        'Frases corrigidas:',
+        ...ERROR_ITEMS.map((item, i) => `${i + 1}. ${getVal(item.id)}`),
+        '',
+        'Traduções (Comparar duas coisas):',
+        ...TRANSLATION_ITEMS.map((item, i) => `${i + 1}. ${getVal(item.id)}`),
+        '',
+        'Traduções (Perguntas):',
+        ...QUESTION_ITEMS.map((item, i) => `${i + 1}. ${getVal(item.id)}`),
+        '',
+        '5 frases próprias:',
+        ...FREE_ITEMS.map((item, i) => `${i + 1}. ${getVal(item.id)}`),
+      ];
+      return lines.join('\n');
+    }
+
+    function copyText(text) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.setAttribute('readonly', '');
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      let ok = false;
+      try {
+        ok = document.execCommand('copy');
+      } catch (e) {
+        ok = false;
+      }
+      document.body.removeChild(textarea);
+      return ok;
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderActivity();
+
+      const copyBtn = document.getElementById('copy-btn');
+      const feedback = document.getElementById('copy-feedback');
+      let feedbackTimer;
+
+      copyBtn.addEventListener('click', () => {
+        const text = buildAnswersText();
+        const copied = copyText(text);
+
+        if (copied) {
+          feedback.textContent = 'Respostas copiadas!';
+          feedback.classList.remove('hidden');
+          clearTimeout(feedbackTimer);
+          feedbackTimer = setTimeout(() => {
+            feedback.classList.add('hidden');
+          }, 4000);
+        } else {
+          feedback.textContent = 'Não foi possível copiar automaticamente.';
+          feedback.classList.remove('hidden');
+          clearTimeout(feedbackTimer);
+          feedbackTimer = setTimeout(() => {
+            feedback.classList.add('hidden');
+          }, 4000);
+        }
+      });
+    });
+  </script>
+</body>
+</html>
